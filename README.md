@@ -149,10 +149,12 @@ python smoke_test.py   # end-to-end: analyze → challenges → submit → profi
 
 ##  Team Init to Win It
 
-**Dewansh Dilip Lohakare 26BCY10109**
-**Chaitanya Agarwal 26BAI10232**
-**Puneet Sharma 26BAI10550**
-**Aarush Sharma 26BCE10060**
+**Dewansh Dilip Lohakare 26BCY10109**\
+**Chaitanya Agarwal 26BAI10232**\
+**Puneet Sharma 26BAI10550**\
+**Aarush Sharma 26BCE10060**\
+\
+"Codeverse Hackthon 2.0 2026"
 *Resumes are fake. Your commits aren't.*
 
 </div>
