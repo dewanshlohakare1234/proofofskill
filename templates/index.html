@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/style.css?v=3">
+  <link rel="stylesheet" href="/static/style.css?v=6">
 </head>
 <body>
   <!-- PRELOADER -->
@@ -70,6 +70,75 @@
         <span>RESUMES ARE FAKE &#9670; COMMITS AREN'T &#9670; AI DETECTED &#9670; HUMAN VERIFIED &#9670; EVIDENCE OVER CLAIMS &#9670; </span>
       </div>
     </div>
+
+    <!-- SCROLL-DRIVEN JOURNEY -->
+    <section id="journey" class="journey">
+      <div class="journey-hint container"><span class="pulse">Scroll slowly — the story unfolds one step at a time</span></div>
+      <div class="journey-progress"><i id="journey-bar"></i></div>
+      <nav class="journey-dots" aria-label="Journey steps">
+        <i class="jdot active" data-goto="0"></i><i class="jdot" data-goto="1"></i><i class="jdot" data-goto="2"></i><i class="jdot" data-goto="3"></i><i class="jdot" data-goto="4"></i>
+      </nav>
+
+      <div class="journey-step" data-step="1">
+        <div class="journey-inner container">
+          <div class="journey-num">01</div>
+          <h2 class="journey-title">You paste a GitHub link</h2>
+          <div class="journey-lines">
+            <p class="jline">A username, a repo, or a full URL — we accept them all.</p>
+            <p class="jline">No sign-up. No OAuth ceremony. Just paste and go.</p>
+            <p class="jline"><b>Try it now:</b> the box is right above this section.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="journey-step" data-step="2">
+        <div class="journey-inner container">
+          <div class="journey-num">02</div>
+          <h2 class="journey-title">We read your real code</h2>
+          <div class="journey-lines">
+            <p class="jline">Commits, PRs, languages, architecture and code-quality signals.</p>
+            <p class="jline">Every number we show is tied to a file or a commit you can open.</p>
+            <p class="jline">Nothing is taken on faith — that's the whole point.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="journey-step" data-step="3">
+        <div class="journey-inner container">
+          <div class="journey-num">03</div>
+          <h2 class="journey-title">We score skills — and check who wrote the code</h2>
+          <div class="journey-lines">
+            <p class="jline">Seven skill axes, each with written evidence behind the score.</p>
+            <p class="jline">Then we check the co-author trailers: Copilot, Claude, Cursor, bots.</p>
+            <p class="jline">You see exactly how much was human-written versus AI-assisted.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="journey-step" data-step="4">
+        <div class="journey-inner container">
+          <div class="journey-num">04</div>
+          <h2 class="journey-title">We quiz you on your own code</h2>
+          <div class="journey-lines">
+            <p class="jline">Questions generated from your actual functions, by name.</p>
+            <p class="jline">Short, easy, answerable — if you wrote it, you'll know it.</p>
+            <p class="jline">If you can't answer, the score gently says so.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="journey-step" data-step="5">
+        <div class="journey-inner container">
+          <div class="journey-num">05</div>
+          <h2 class="journey-title">You get a verified profile</h2>
+          <div class="journey-lines">
+            <p class="jline">A proof score, a badge, and a learning path for your gaps.</p>
+            <p class="jline">One shareable link a recruiter can actually trust.</p>
+            <p class="jline"><b>Your move:</b> paste a GitHub link at the top and start.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section id="view-results" class="container results-view hidden">
       <div class="grid-top">
@@ -135,6 +204,6 @@
       <b>Team Init to Win It</b>
     </div>
   </footer>
-  <script src="/static/app.js?v=3"></script>
+  <script src="/static/app.js?v=6"></script>
 </body>
 </html>

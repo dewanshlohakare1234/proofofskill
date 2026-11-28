@@ -404,6 +404,46 @@
         });
       }, { passive: true });
     }
+
+    // 6) Scroll journey: one step at a time, revealed as you scroll
+    const journey = document.getElementById("journey");
+    const steps = document.querySelectorAll(".journey-step");
+    if (journey && steps.length) {
+      const dots = document.querySelectorAll(".jdot");
+      const bar = document.getElementById("journey-bar");
+      const setStep = function (idx) {
+        steps.forEach(function (s, i) {
+          s.classList.toggle("active", i === idx);
+          s.classList.toggle("done", i < idx);
+        });
+        dots.forEach(function (d, i) { d.classList.toggle("active", i === idx); });
+      };
+      const onScroll = function () {
+        const rect = journey.getBoundingClientRect();
+        const total = journey.offsetHeight - window.innerHeight;
+        const passed = Math.min(Math.max(-rect.top, 0), Math.max(total, 1));
+        if (bar) bar.style.width = (total > 0 ? (passed / total) * 100 : 0) + "%";
+        // Which step is closest to the viewport center?
+        let best = 0, bestDist = Infinity;
+        steps.forEach(function (s, i) {
+          const r = s.getBoundingClientRect();
+          const c = r.top + r.height / 2;
+          const d = Math.abs(c - window.innerHeight / 2);
+          if (d < bestDist) { bestDist = d; best = i; }
+        });
+        setStep(best);
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+      dots.forEach(function (d) {
+        d.addEventListener("click", function () {
+          const idx = parseInt(d.getAttribute("data-goto") || "0", 10);
+          const target = steps[idx];
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      });
+      onScroll();
+    }
   }
 
   function runCounters() {
