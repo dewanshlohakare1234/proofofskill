@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/style.css?v=6">
+  <link rel="stylesheet" href="/static/style.css?v=9">
 </head>
 <body>
   <!-- PRELOADER -->
@@ -71,73 +71,107 @@
       </div>
     </div>
 
-    <!-- SCROLL-DRIVEN JOURNEY -->
-    <section id="journey" class="journey">
-      <div class="journey-hint container"><span class="pulse">Scroll slowly — the story unfolds one step at a time</span></div>
-      <div class="journey-progress"><i id="journey-bar"></i></div>
-      <nav class="journey-dots" aria-label="Journey steps">
-        <i class="jdot active" data-goto="0"></i><i class="jdot" data-goto="1"></i><i class="jdot" data-goto="2"></i><i class="jdot" data-goto="3"></i><i class="jdot" data-goto="4"></i>
-      </nav>
+    <!-- CINEMATIC SCROLL EXPERIENCE (techfest-style) -->
+    <div class="cinematic-progress"><i></i></div>
+    <nav class="cinematic-dots" aria-label="Sections">
+      <div class="cdot active" data-goto="0"><span>Connect</span></div>
+      <div class="cdot" data-goto="1"><span>Analyze</span></div>
+      <div class="cdot" data-goto="2"><span>Author</span></div>
+      <div class="cdot" data-goto="3"><span>Quiz</span></div>
+      <div class="cdot" data-goto="4"><span>Verify</span></div>
+    </nav>
 
-      <div class="journey-step" data-step="1">
-        <div class="journey-inner container">
-          <div class="journey-num">01</div>
-          <h2 class="journey-title">You paste a GitHub link</h2>
-          <div class="journey-lines">
-            <p class="jline">A username, a repo, or a full URL — we accept them all.</p>
-            <p class="jline">No sign-up. No OAuth ceremony. Just paste and go.</p>
-            <p class="jline"><b>Try it now:</b> the box is right above this section.</p>
+    <div class="scroll-hint" aria-hidden="true">
+      <span>Scroll to explore</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 5v14M19 12l-7 7-7-7"/>
+      </svg>
+    </div>
+
+    <section class="cinematic" id="cinematic">
+      <!-- Step 1: Connect -->
+      <section class="cinematic-section" data-section="0">
+        <div class="parallax-layer" data-speed="0.15">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none"><circle cx="50" cy="50" r="40" fill="none" stroke="#6fc4f2" stroke-width="0.5" opacity="0.3"/></svg>
+        </div>
+        <div class="cinematic-inner">
+          <div class="cinematic-num">01</div>
+          <h2 class="cinematic-title">You paste a GitHub link</h2>
+          <div class="cinematic-lines">
+            <p class="cinematic-line">A username, a repo, or a full URL — we accept them all.</p>
+            <p class="cinematic-line">No sign-up. No OAuth ceremony. Just paste and go.</p>
+            <p class="cinematic-line"><b>Try it now:</b> the box is right above this section.</p>
+            <p class="cinematic-line">We accept: <b>octocat</b>, <b>facebook/react</b>, <b>https://github.com/torvalds/linux</b></p>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="journey-step" data-step="2">
-        <div class="journey-inner container">
-          <div class="journey-num">02</div>
-          <h2 class="journey-title">We read your real code</h2>
-          <div class="journey-lines">
-            <p class="jline">Commits, PRs, languages, architecture and code-quality signals.</p>
-            <p class="jline">Every number we show is tied to a file or a commit you can open.</p>
-            <p class="jline">Nothing is taken on faith — that's the whole point.</p>
+      <!-- Step 2: Analyze -->
+      <section class="cinematic-section" data-section="1">
+        <div class="parallax-layer" data-speed="0.12">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M10 90 Q50 10 90 90" fill="none" stroke="#ff3b3b" stroke-width="0.5" opacity="0.3"/></svg>
+        </div>
+        <div class="cinematic-inner">
+          <div class="cinematic-num">02</div>
+          <h2 class="cinematic-title">We read your real code</h2>
+          <div class="cinematic-lines">
+            <p class="cinematic-line">Commits, PRs, languages, architecture — every signal is real.</p>
+            <p class="cinematic-line">Python files get AST-level analysis; all code is scanned for patterns.</p>
+            <p class="cinematic-line">Every number we show is tied to a file or commit you can open.</p>
+            <p class="cinematic-line">Nothing is taken on faith — that's the whole point.</p>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="journey-step" data-step="3">
-        <div class="journey-inner container">
-          <div class="journey-num">03</div>
-          <h2 class="journey-title">We score skills — and check who wrote the code</h2>
-          <div class="journey-lines">
-            <p class="jline">Seven skill axes, each with written evidence behind the score.</p>
-            <p class="jline">Then we check the co-author trailers: Copilot, Claude, Cursor, bots.</p>
-            <p class="jline">You see exactly how much was human-written versus AI-assisted.</p>
+      <!-- Step 3: Author -->
+      <section class="cinematic-section" data-section="2">
+        <div class="parallax-layer" data-speed="0.1">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none"><circle cx="50" cy="50" r="35" fill="none" stroke="#6fc4f2" stroke-width="0.5" opacity="0.3" stroke-dasharray="4 6"/></svg>
+        </div>
+        <div class="cinematic-inner">
+          <div class="cinematic-num">03</div>
+          <h2 class="cinematic-title">We check who really wrote the code</h2>
+          <div class="cinematic-lines">
+            <p class="cinematic-line">We read Git's own signals: <b>Co-authored-by: Copilot/Claude/Cursor/Devin</b></p>
+            <p class="cinematic-line">Bot authors (dependabot, semantic-release), AI config files (.cursorrules, CLAUDE.md)</p>
+            <p class="cinematic-line">You see a segmented bar: <b>Human vs AI vs Bots</b> — with evidence for every signal</p>
+            <p class="cinematic-line"><i>Absence of markers is not proof of human authorship — we only report what we find</i></p>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="journey-step" data-step="4">
-        <div class="journey-inner container">
-          <div class="journey-num">04</div>
-          <h2 class="journey-title">We quiz you on your own code</h2>
-          <div class="journey-lines">
-            <p class="jline">Questions generated from your actual functions, by name.</p>
-            <p class="jline">Short, easy, answerable — if you wrote it, you'll know it.</p>
-            <p class="jline">If you can't answer, the score gently says so.</p>
+      <!-- Step 4: Quiz -->
+      <section class="cinematic-section" data-section="3">
+        <div class="parallax-layer" data-speed="0.13">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="50,10 90,90 10,90" fill="none" stroke="#ff3b3b" stroke-width="0.5" opacity="0.3"/></svg>
+        </div>
+        <div class="cinematic-inner">
+          <div class="cinematic-num">04</div>
+          <h2 class="cinematic-title">We quiz you on your own code</h2>
+          <div class="cinematic-lines">
+            <p class="cinematic-line">Questions generated from <b>your actual functions</b> — by name, by logic</p>
+            <p class="cinematic-line">Easy, one concept each: <b>"What does your _clamp function do?"</b></p>
+            <p class="cinematic-line">No trivia. No framework history. If you wrote it, you'll answer it.</p>
+            <p class="cinematic-line">Score blends skill graph (65%) + challenge answers (35%)</p>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="journey-step" data-step="5">
-        <div class="journey-inner container">
-          <div class="journey-num">05</div>
-          <h2 class="journey-title">You get a verified profile</h2>
-          <div class="journey-lines">
-            <p class="jline">A proof score, a badge, and a learning path for your gaps.</p>
-            <p class="jline">One shareable link a recruiter can actually trust.</p>
-            <p class="jline"><b>Your move:</b> paste a GitHub link at the top and start.</p>
+      <!-- Step 5: Verify -->
+      <section class="cinematic-section" data-section="4">
+        <div class="parallax-layer" data-speed="0.16">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 10 L50 90 M10 50 L90 50" fill="none" stroke="#6fc4f2" stroke-width="0.5" opacity="0.3"/></svg>
+        </div>
+        <div class="cinematic-inner">
+          <div class="cinematic-num">05</div>
+          <h2 class="cinematic-title">You get a verified profile</h2>
+          <div class="cinematic-lines">
+            <p class="cinematic-line">Proof score · Badge (Bronze → Platinum) · Targeted learning path</p>
+            <p class="cinematic-line">Shareable link at <b>/p/username</b> — recruiters see evidence, not claims</p>
+            <p class="cinematic-line">Your move: <b>paste a GitHub link at the top and start</b></p>
           </div>
         </div>
-      </div>
+      </section>
     </section>
 
     <section id="view-results" class="container results-view hidden">
@@ -204,6 +238,6 @@
       <b>Team Init to Win It</b>
     </div>
   </footer>
-  <script src="/static/app.js?v=6"></script>
+  <script src="/static/app.js?v=9"></script>
 </body>
 </html>

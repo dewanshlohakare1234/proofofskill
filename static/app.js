@@ -405,45 +405,134 @@
       }, { passive: true });
     }
 
-    // 6) Scroll journey: one step at a time, revealed as you scroll
-    const journey = document.getElementById("journey");
-    const steps = document.querySelectorAll(".journey-step");
-    if (journey && steps.length) {
-      const dots = document.querySelectorAll(".jdot");
-      const bar = document.getElementById("journey-bar");
-      const setStep = function (idx) {
-        steps.forEach(function (s, i) {
-          s.classList.toggle("active", i === idx);
-          s.classList.toggle("done", i < idx);
-        });
-        dots.forEach(function (d, i) { d.classList.toggle("active", i === idx); });
-      };
-      const onScroll = function () {
-        const rect = journey.getBoundingClientRect();
-        const total = journey.offsetHeight - window.innerHeight;
-        const passed = Math.min(Math.max(-rect.top, 0), Math.max(total, 1));
-        if (bar) bar.style.width = (total > 0 ? (passed / total) * 100 : 0) + "%";
-        // Which step is closest to the viewport center?
-        let best = 0, bestDist = Infinity;
-        steps.forEach(function (s, i) {
-          const r = s.getBoundingClientRect();
-          const c = r.top + r.height / 2;
-          const d = Math.abs(c - window.innerHeight / 2);
-          if (d < bestDist) { bestDist = d; best = i; }
-        });
-        setStep(best);
-      };
-      window.addEventListener("scroll", onScroll, { passive: true });
-      window.addEventListener("resize", onScroll);
-      dots.forEach(function (d) {
-        d.addEventListener("click", function () {
-          const idx = parseInt(d.getAttribute("data-goto") || "0", 10);
-          const target = steps[idx];
-          if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
-        });
-      });
-      onScroll();
+    // 6) Cinematic scroll (techfest-style): pin, snap, reveal
+    initCinematicScroll();
+  }
+
+  function initCinematicScroll() {
+    const sections = document.querySelectorAll(".cinematic-section");
+    const dots = document.querySelectorAll(".cdot");
+    const progressBar = document.querySelector(".cinematic-progress i");
+    const cinematic = document.getElementById("cinematic");
+    if (!sections.length || !cinematic) return;
+
+    let currentIdx = 0;
+    let isScrolling = false;
+    let scrollTimeout = null;
+    const sectionHeight = window.innerHeight;
+
+    // Smooth scroll to section
+    function scrollToSection(idx) {
+      if (idx < 0 || idx >= sections.length) return;
+      isScrolling = true;
+      const target = sections[idx];
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      // Reset scroll lock after animation
+      clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(function () { isScrolling = false; }, 800);
     }
+
+    // Dot navigation
+    document.querySelectorAll(".cdot").forEach(function (dot) {
+      dot.addEventListener("click", function () {
+        const idx = parseInt(dot.getAttribute("data-goto") || "0", 10);
+        scrollToSection(idx);
+      });
+    });
+
+    // Scroll progress + section detection + snap
+    let ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        const scrollY = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(Math.max(scrollY / docHeight, 0), 1) : 0;
+
+        // Progress bar
+        if (progressBar) progressBar.style.width = (progress * 100) + "%";
+
+        // Determine which section is most centered
+        let bestIdx = 0;
+        let bestDist = Infinity;
+        sections.forEach(function (s, i) {
+          const rect = s.getBoundingClientRect();
+          const center = rect.top + rect.offsetHeight / 2;
+          const dist = Math.abs(center - window.innerHeight / 2);
+          if (dist < bestDist) { bestDist = dist; bestIdx = i; }
+        });
+
+        // Update visibility states
+        sections.forEach(function (s, i) {
+          s.classList.toggle("is-visible", i === bestIdx);
+          s.classList.toggle("is-past", i < bestIdx);
+          s.classList.remove("is-visible", i > bestIdx && "is-future"); // cleanup
+          if (i > bestIdx) s.classList.add("is-future");
+        });
+        dots.forEach(function (d, i) { d.classList.toggle("active", i === bestIdx); });
+
+        // Scroll snap: when user stops scrolling near a section boundary, snap to it
+        if (!isScrolling && bestIdx !== currentIdx) {
+          const currentSection = sections[currentIdx];
+          const nextSection = sections[bestIdx];
+          const currentRect = currentSection.getBoundingClientRect();
+          const nextRect = nextSection.getBoundingClientRect();
+          const viewportCenter = window.innerHeight / 2;
+
+          // If we're close to a section boundary and moving toward it, snap
+          const currentDist = Math.abs(currentRect.top + currentRect.height / 2 - viewportCenter);
+          const nextDist = Math.abs(nextRect.top + nextRect.height / 2 - viewportCenter);
+
+          if (nextDist < currentDist * 0.6 && Math.abs(scrollY - window.lastScrollY || 0) < 5) {
+            // User has settled near a new section
+            currentIdx = bestIdx;
+          }
+        }
+
+        currentIdx = bestIdx;
+        ticking = false;
+      }
+
+    // Track scroll velocity for snap detection
+    let lastScrollY = window.scrollY;
+    let lastScrollTime = Date.now();
+    window.addEventListener("scroll", function () {
+      const now = Date.now();
+      const deltaY = window.scrollY - lastScrollY;
+      const deltaT = now - lastScrollTime;
+      window.scrollVelocity = deltaT > 0 ? Math.abs(deltaY) / deltaT : 0;
+      lastScrollY = window.scrollY;
+      lastScrollTime = now;
+      onScroll();
+    }, { passive: true });
+
+    // Keyboard navigation
+    window.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown" || e.key === "PageDown") {
+        e.preventDefault();
+        scrollToSection(Math.min(currentIdx + 1, sections.length - 1));
+      } else if (e.key === "ArrowUp" || e.key === "PageUp") {
+        e.preventDefault();
+        scrollToSection(Math.max(currentIdx - 1, 0));
+      }
+    });
+
+    // Parallax layers
+    const layers = document.querySelectorAll(".parallax-layer[data-speed]");
+    if (layers.length) {
+      window.addEventListener("scroll", function () {
+        const scrollY = window.scrollY;
+        layers.forEach(function (layer) {
+          const speed = parseFloat(layer.getAttribute("data-speed")) || 0.1;
+          const y = scrollY * speed;
+          layer.style.transform = "translate3d(0, " + y + "px, 0)";
+        });
+      }, { passive: true });
+    }
+
+    // Initial state
+    onScroll();
   }
 
   function runCounters() {
