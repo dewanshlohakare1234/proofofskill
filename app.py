@@ -4,6 +4,7 @@ from proofskill import config, store, service, challenges
 from proofskill.github_api import GithubError
 
 app = Flask(__name__, static_folder="static", template_folder="templates")
+store.init_db()  # ensure the SQLite tables exist under gunicorn too, not only under `python app.py`
 app.config["SECRET_KEY"] = config.SECRET_KEY
 app.config["TEMPLATES_AUTO_RELOAD"] = True
 app.jinja_env.auto_reload = True

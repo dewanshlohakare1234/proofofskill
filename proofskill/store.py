@@ -3,7 +3,25 @@ import json
 from pathlib import Path
 from datetime import datetime, timezone
 
-DB_PATH = Path(__file__).resolve().parent / "data" / "proofofskill.db"
+def _resolve_db_path():
+    # Prefer the project-local data dir; fall back to /tmp on hosts where the
+    # app directory is read-only or ephemeral (e.g. PaaS instances).
+    candidates = [
+        Path(__file__).resolve().parent / "data" / "proofofskill.db",
+        Path("/tmp/proofofskill/proofofskill.db"),
+    ]
+    for path in candidates:
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            conn = sqlite3.connect(str(path))
+            conn.close()
+            return path
+        except Exception:
+            continue
+    return candidates[0]
+
+
+DB_PATH = _resolve_db_path()
 
 
 def _conn():
