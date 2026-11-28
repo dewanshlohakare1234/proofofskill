@@ -22,7 +22,7 @@
 
 Resumes and GitHub profiles are easy to fake or inflate. A recruiter sees *"Expert in async patterns"* on a CV and has **no way to verify it** — anyone can fork a repo, paste a polished README, or let an AI write the whole thing.
 
-## 💡 The Idea
+##  The Idea
 
 **ProofOfSkill turns real GitHub activity into a verified, evidence-backed skill profile.**
 
@@ -129,7 +129,7 @@ No keys? Everything still works: demo mode is fully offline, and the AI falls ba
 
 ## ✨ What's in the UI
 
-- Techfest-inspired dark theme (black canvas, Space Grotesk, sky-blue/red accents)
+- Dark theme (black canvas, Space Grotesk, sky-blue/red accents)
 - Preloader, custom cursor, scroll reveals, count-up stats, marquee strip
 - 7-axis skill radar · commit-activity chart · proof-score ring
 - Authorship panel with segmented human/AI bar and full evidence trail
@@ -149,8 +149,10 @@ python smoke_test.py   # end-to-end: analyze → challenges → submit → profi
 
 ##  Team Init to Win It
 
-**Dewansh Lohakare** · CodeVerse Hackathon 2026
-
+**Dewansh Dilip Lohakare 26BCY10109**
+**Chaitanya Agarwal 26BAI10232**
+**Puneet Sharma 26BAI10550**
+**Aarush Sharma 26BCE10060**
 *Resumes are fake. Your commits aren't.*
 
 </div>
