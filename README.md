@@ -154,7 +154,7 @@ python smoke_test.py   # end-to-end: analyze → challenges → submit → profi
 **Puneet Sharma 26BAI10550**\
 **Aarush Sharma 26BCE10060**\
 \
-"Codeverse Hackthon 2.0 2026"
+"Codeverse Hackthon 2.0 2026"\
 *Resumes are fake. Your commits aren't.*
 
 </div>
