@@ -74,17 +74,14 @@ Every signal ships with its evidence, and the panel keeps a disclaimer: *absence
 
 ##  Architecture
 
+**In one sentence:** you give us a GitHub link → we read your code and score your skills → we check how much you wrote vs. AI → we quiz you about your own code → you get a verified profile.
+
 ```mermaid
 flowchart LR
-    A[GitHub username / repo link] --> B[github_api<br/>commits · tree · files · languages]
-    B --> C[analyze.py<br/>AST + regex metrics]
-    B --> D[authorship.py<br/>AI/human signal engine]
-    C --> E[service.py<br/>skill graph · proof score · badges]
-    D --> E
-    E --> F[(SQLite)]
-    E --> G[challenges.py<br/>Gemini → OpenRouter → local fallback]
-    G --> H[Verified profile<br/>/p/username]
-    H --> I[Recruiter]
+    A[You paste a<br/>GitHub link] --> B[We read your repos:<br/>commits, files, languages]
+    B --> C[We score your skills<br/>and check who really<br/>wrote the code]
+    C --> D[We quiz you with<br/>questions from your<br/>own code]
+    D --> E[You get a verified<br/>profile to share]
 ```
 
 **Stack:** Python · Flask · SQLite (stdlib) · vanilla JS · Google Gemini (free) · GitHub REST API. **Zero cost, no Docker, one process.**
@@ -101,16 +98,6 @@ pip install -r requirements.txt
 cp .env.example .env                                # all keys OPTIONAL
 python app.py                                      # → http://localhost:5000
 ```
-
-No keys? Everything still works: demo mode is fully offline, and the AI falls back to a local challenge engine. Optional keys unlock real GitHub analysis at full rate and AI-generated challenges.
-
-<details>
-<summary> API keys (all optional — the app degrades gracefully)</summary>
-
-- `GITHUB_TOKEN` — classic PAT, **no scopes needed** (5,000 req/hr vs 60 anonymous)
-- `GEMINI_API_KEY` — free tier at aistudio.google.com
-- `OPENROUTER_API_KEY` — free-tier backup provider
-</details>
 
 ---
 
