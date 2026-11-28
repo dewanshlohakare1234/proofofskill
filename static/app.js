@@ -419,7 +419,7 @@
     let currentIdx = 0;
     let isScrolling = false;
     let scrollTimeout = null;
-    const sectionHeight = window.innerHeight;
+    let ticking = false;
 
     // Smooth scroll to section
     function scrollToSection(idx) {
@@ -427,7 +427,6 @@
       isScrolling = true;
       const target = sections[idx];
       target.scrollIntoView({ behavior: "smooth", block: "start" });
-      // Reset scroll lock after animation
       clearTimeout(scrollTimeout);
       scrollTimeout = setTimeout(function () { isScrolling = false; }, 800);
     }
@@ -441,7 +440,6 @@
     });
 
     // Scroll progress + section detection + snap
-    let ticking = false;
     function onScroll() {
       if (ticking) return;
       ticking = true;
@@ -467,45 +465,14 @@
         sections.forEach(function (s, i) {
           s.classList.toggle("is-visible", i === bestIdx);
           s.classList.toggle("is-past", i < bestIdx);
-          s.classList.remove("is-visible", i > bestIdx && "is-future"); // cleanup
-          if (i > bestIdx) s.classList.add("is-future");
+          if (i > bestIdx) s.classList.add("is-future"); else s.classList.remove("is-future");
         });
         dots.forEach(function (d, i) { d.classList.toggle("active", i === bestIdx); });
 
-        // Scroll snap: when user stops scrolling near a section boundary, snap to it
-        if (!isScrolling && bestIdx !== currentIdx) {
-          const currentSection = sections[currentIdx];
-          const nextSection = sections[bestIdx];
-          const currentRect = currentSection.getBoundingClientRect();
-          const nextRect = nextSection.getBoundingClientRect();
-          const viewportCenter = window.innerHeight / 2;
-
-          // If we're close to a section boundary and moving toward it, snap
-          const currentDist = Math.abs(currentRect.top + currentRect.height / 2 - viewportCenter);
-          const nextDist = Math.abs(nextRect.top + nextRect.height / 2 - viewportCenter);
-
-          if (nextDist < currentDist * 0.6 && Math.abs(scrollY - window.lastScrollY || 0) < 5) {
-            // User has settled near a new section
-            currentIdx = bestIdx;
-          }
-        }
-
         currentIdx = bestIdx;
         ticking = false;
-      }
-
-    // Track scroll velocity for snap detection
-    let lastScrollY = window.scrollY;
-    let lastScrollTime = Date.now();
-    window.addEventListener("scroll", function () {
-      const now = Date.now();
-      const deltaY = window.scrollY - lastScrollY;
-      const deltaT = now - lastScrollTime;
-      window.scrollVelocity = deltaT > 0 ? Math.abs(deltaY) / deltaT : 0;
-      lastScrollY = window.scrollY;
-      lastScrollTime = now;
-      onScroll();
-    }, { passive: true });
+      });
+    }
 
     // Keyboard navigation
     window.addEventListener("keydown", function (e) {
@@ -531,7 +498,9 @@
       }, { passive: true });
     }
 
-    // Initial state
+    // Scroll listener
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     onScroll();
   }
 
