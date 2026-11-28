@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/style.css?v=28">
+  <link rel="stylesheet" href="/static/style.css?v=29">
 </head>
 <body>
   <div id="preloader">
@@ -34,119 +34,103 @@
     <div class="nav-links">
       <a href="#how">How it works</a>
       <a href="#features">Features</a>
-      <a class="btn small ghost" href="/p/demo">Live demo</a>
+      <a href="#team">Team</a>
+      <a class="btn small ghost" href="/p/dewanshlohakare1234">Live demo</a>
     </div>
   </header>
 
   <main>
-    <!-- CINEMATIC SCROLL EXPERIENCE (techfest-style) -->
-    <div class="cinematic-progress"><i></i></div>
-    <nav class="cinematic-dots" aria-label="Sections">
-      <div class="cdot active" data-goto="0"><span>Connect</span></div>
-      <div class="cdot" data-goto="1"><span>Analyze</span></div>
-      <div class="cdot" data-goto="2"><span>Author</span></div>
-      <div class="cdot" data-goto="3"><span>Quiz</span></div>
-      <div class="cdot" data-goto="4"><span>Verify</span></div>
-    </nav>
+    <div id="view-home">
+    <!-- HERO -->
+    <section class="hero container">
+      <div class="hero-badge">CodeVerse Hackathon 2026</div>
+      <h1>Your code is<br><span class="grad">your resume.</span></h1>
+      <p class="lede">Resumes are fake. Your commits aren't. We analyze your real GitHub work, detect who actually wrote it, quiz you on your own code, and produce a verified, evidence-backed skill profile recruiters can trust.</p>
 
-    <div class="scroll-hint" aria-hidden="true">
-      <span>Scroll to explore</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M12 5v14M19 12l-7 7-7-7"/>
-      </svg>
-    </div>
+      <form id="analyze-form" class="analyze-form">
+        <div class="input-wrap">
+          <span class="at">@</span>
+          <input id="username" type="text" placeholder="github.com/username or owner/repo" autocomplete="off" spellcheck="false">
+        </div>
+        <button id="analyze-btn" type="submit" class="btn primary">Connect GitHub</button>
+      </form>
+      <button id="demo-btn" type="button" class="btn ghost">Try the live demo</button>
 
-    <section class="cinematic" id="cinematic">
-      <!-- Section 1: Hero/Connect -->
-      <section class="cinematic-section" data-section="0">
-        <div class="parallax-layer" data-speed="0.15">
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none"><circle cx="50" cy="50" r="40" fill="none" stroke="#6fc4f2" stroke-width="0.5" opacity="0.3"/></svg>
-        </div>
-        <div class="cinematic-inner">
-          <div class="cinematic-badge">Resumes are fake. Your commits aren't.</div>
-          <div class="cinematic-num">01</div>
-          <h1 class="cinematic-title">Your code is<br><span class="grad">your resume.</span></h1>
-          <p class="cinematic-lede">Paste a GitHub username or repo link. We analyze real commits, PRs and code quality, build your skill graph, measure how much was written by you vs. AI, and challenge you with micro-questions generated from your own code — producing a verified, evidence-backed skill profile recruiters can trust.</p>
-
-          <form id="analyze-form" class="cinematic-form analyze-form">
-            <div class="input-wrap">
-              <span class="at">@</span>
-              <input id="username" type="text" placeholder="github.com/username or owner/repo" autocomplete="off" spellcheck="false">
-            </div>
-            <button id="analyze-btn" type="submit" class="btn primary">Connect GitHub</button>
-          </form>
-          <button id="demo-btn" type="button" class="btn ghost">Try the live demo</button>
-        </div>
-      </section>
-
-      <!-- Section 2: Analyze -->
-      <section class="cinematic-section" data-section="1">
-        <div class="parallax-layer" data-speed="0.12">
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M10 90 Q50 10 90 90" fill="none" stroke="#ff3b3b" stroke-width="0.5" opacity="0.3"/></svg>
-        </div>
-        <div class="cinematic-inner">
-          <div class="cinematic-num">02</div>
-          <h2 class="cinematic-title">We read your real code</h2>
-          <div class="cinematic-lines">
-            <p class="cinematic-line">Commits, PRs, languages, architecture — every signal is real.</p>
-            <p class="cinematic-line">Python files get AST-level analysis; all code is scanned for patterns.</p>
-            <p class="cinematic-line">Every number we show is tied to a file or commit you can open.</p>
-            <p class="cinematic-line">Nothing is taken on faith — that's the whole point.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 3: Author -->
-      <section class="cinematic-section" data-section="2">
-        <div class="parallax-layer" data-speed="0.1">
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none"><circle cx="50" cy="50" r="35" fill="none" stroke="#6fc4f2" stroke-width="0.5" opacity="0.3" stroke-dasharray="4 6"/></svg>
-        </div>
-        <div class="cinematic-inner">
-          <div class="cinematic-num">03</div>
-          <h2 class="cinematic-title">We check who really wrote the code</h2>
-          <div class="cinematic-lines">
-            <p class="cinematic-line">We read Git's own signals: <b>Co-authored-by: Copilot/Claude/Cursor/Devin</b></p>
-            <p class="cinematic-line">Bot authors (dependabot, semantic-release), AI config files (.cursorrules, CLAUDE.md)</p>
-            <p class="cinematic-line">You see a segmented bar: <b>Human vs AI vs Bots</b> — with evidence for every signal</p>
-            <p class="cinematic-line"><i>Absence of markers is not proof of human authorship — we only report what we find</i></p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 4: Quiz -->
-      <section class="cinematic-section" data-section="3">
-        <div class="parallax-layer" data-speed="0.13">
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="50,10 90,90 10,90" fill="none" stroke="#ff3b3b" stroke-width="0.5" opacity="0.3"/></svg>
-        </div>
-        <div class="cinematic-inner">
-          <div class="cinematic-num">04</div>
-          <h2 class="cinematic-title">We quiz you on your own code</h2>
-          <div class="cinematic-lines">
-            <p class="cinematic-line">Questions generated from <b>your actual functions</b> — by name, by logic</p>
-            <p class="cinematic-line">Easy, one concept each: <b>"What does your _clamp function do?"</b></p>
-            <p class="cinematic-line">No trivia. No framework history. If you wrote it, you'll answer it.</p>
-            <p class="cinematic-line">Score blends skill graph (65%) + challenge answers (35%)</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 5: Verify -->
-      <section class="cinematic-section" data-section="4">
-        <div class="parallax-layer" data-speed="0.16">
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 10 L50 90 M10 50 L90 50" fill="none" stroke="#6fc4f2" stroke-width="0.5" opacity="0.3"/></svg>
-        </div>
-        <div class="cinematic-inner">
-          <div class="cinematic-num">05</div>
-          <h2 class="cinematic-title">You get a verified profile</h2>
-          <div class="cinematic-lines">
-            <p class="cinematic-line">Proof score · Badge (Bronze → Platinum) · Targeted learning path</p>
-            <p class="cinematic-line">Shareable link at <b>/p/username</b> — recruiters see evidence, not claims</p>
-            <p class="cinematic-line">Your move: <b>paste a GitHub link at the top and start</b></p>
-          </div>
-        </div>
-      </section>
+      <div class="hero-stats">
+        <div class="stat"><b data-count="7">0</b><span>Skill axes</span></div>
+        <div class="stat"><b data-count="4">0</b><span>AI tools detected</span></div>
+        <div class="stat"><b data-count="65">0</b><span>% code weight</span></div>
+      </div>
     </section>
 
+    <!-- HOW IT WORKS -->
+    <section id="how" class="container">
+      <h2 class="section-title">How it works</h2>
+      <div class="how-grid">
+        <div class="card how-card reveal">
+          <div class="how-num">1</div>
+          <h3>Connect GitHub</h3>
+          <p>We scan public repositories — languages, commit habits, architecture and code-quality signals come straight from your real work.</p>
+        </div>
+        <div class="card how-card reveal">
+          <div class="how-num">2</div>
+          <h3>Skill graph + AI check</h3>
+          <p>We map strengths and gaps, and detect how much of the code you actually wrote versus AI assistance using real Git signals.</p>
+        </div>
+        <div class="card how-card reveal">
+          <div class="how-num">3</div>
+          <h3>Get verified</h3>
+          <p>Answer challenges generated from your own code, earn a proof score, and share a recruiter-ready verified profile at /p/username.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="container">
+      <h2 class="section-title">Why it matters</h2>
+      <div class="features-grid">
+        <div class="card feature reveal">
+          <h3>Truthful signal</h3>
+          <p>Every score is tied to real commits, real files and real code that recruiters can inspect line by line.</p>
+        </div>
+        <div class="card feature reveal">
+          <h3>AI-authorship analysis</h3>
+          <p>We read the co-author trailers, bot authors and AI tooling markers Git actually records — so "who really wrote this" is evidence, not vibes.</p>
+        </div>
+        <div class="card feature reveal">
+          <h3>Gaps become a path</h3>
+          <p>Weak areas aren't a dead end — they come with a targeted learning path to close them.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section id="team" class="container">
+      <h2 class="section-title">Team Init to Win It</h2>
+      <p class="section-sub">CodeVerse Hackathon 2026 · "Resumes are fake. Your commits aren't."</p>
+      <div class="team-grid reveal">
+        <div class="team-card">
+          <div class="team-name">Dewansh Dilip Lohakare</div>
+          <div class="team-role">26BCY10109</div>
+        </div>
+        <div class="team-card">
+          <div class="team-name">Chaitanya Agarwal</div>
+          <div class="team-role">26BAI10232</div>
+        </div>
+        <div class="team-card">
+          <div class="team-name">Puneet Sharma</div>
+          <div class="team-role">26BAI10550</div>
+        </div>
+        <div class="team-card">
+          <div class="team-name">Aarush Sharma</div>
+          <div class="team-role">26BCE10060</div>
+        </div>
+      </div>
+    </section>
+
+    </div>
+
+    <!-- RESULTS VIEW -->
     <section id="view-results" class="container results-view hidden">
       <div class="grid-top">
         <div id="profile-card"></div>
@@ -160,56 +144,18 @@
       <div id="axes-wrap"></div>
       <div id="challenges"></div>
     </section>
-
-    <section id="how" class="container">
-      <h2 class="section-title">How it works</h2>
-      <div class="how-grid">
-        <div class="card how-card reveal">
-          <div class="how-num">1</div>
-          <h3>Connect GitHub</h3>
-          <p>We scan public repositories — languages, commit habits, architecture and code quality signals come straight from your real work.</p>
-        </div>
-        <div class="card how-card reveal">
-          <div class="how-num">2</div>
-          <h3>Skill graph + AI check</h3>
-          <p>We map strengths and gaps ("strong in async patterns, weak in testing"), and detect how much of the code you actually wrote versus AI assistance.</p>
-        </div>
-        <div class="card how-card reveal">
-          <div class="how-num">3</div>
-          <h3>Get verified</h3>
-          <p>Answer challenges, earn a proof score, and share a recruiter-ready verified profile.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="features" class="container">
-      <h2 class="section-title">Why it matters</h2>
-      <div class="features-grid">
-        <div class="card feature reveal">
-          <h3>Truthful signal</h3>
-          <p>Every score is tied to real commits, real files and real code that recruiters can inspect line by line.</        </div>
-        <div class="card feature reveal">
-          <h3>AI-authorship analysis</h3>
-          <p>We read the co-author trailers, bot authors and AI tooling markers Git actually records — so "who really wrote this" is evidence, not vibes.</p>
-        </div>
-        <div class="card feature reveal">
-          <h3>Gaps become a path</h3>
-          <p>Weak areas aren't a dead end — they come with a targeted learning path to close them.</p>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="footer container">
     <div>
       <span>ProofOfSkill — portfolios that prove themselves.</span><br>
-      <span class="muted" style="font-size:.8rem">Built at CodeVerse Hackathon · Free stack, free AI, free forever.</span>
+      <span class="muted" style="font-size:.8rem">Built at CodeVerse Hackathon 2026 · Free stack, free AI, free forever.</span>
     </div>
     <div class="made-by">
       <span class="muted" style="font-size:.72rem;text-transform:uppercase;letter-spacing:.18em">Made by</span>
       <b>Team Init to Win It</b>
     </div>
   </footer>
-  <script src="/static/app.js?v=28"></script>
+  <script src="/static/app.js?v=29"></script>
 </body>
 </html>
