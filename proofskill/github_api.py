@@ -94,7 +94,13 @@ def fetch_raw(owner, repo, branch, path):
 
 
 def count_repo_prs(owner, repo):
-    data = _get(f"https://api.github.com/repos/{owner}/{repo}/pulls", params={"state": "all", "per_page": 100})
+    try:
+        data = _get(f"https://api.github.com/repos/{owner}/{repo}/pulls", params={"state": "all", "per_page": 100})
+    except GithubError as e:
+        # Some repos (e.g. torvalds/linux) have PRs disabled — 404 means zero PRs, not a dead repo.
+        if e.kind in ("not_found", "empty"):
+            return 0
+        raise
     if isinstance(data, list):
         return len(data)
     return int((data or {}).get("total_count") or 0)
@@ -113,7 +119,11 @@ def collect_repo(owner, repo):
     langs = list_repo_languages(owner, repo) or {}
     total = sum(langs.values()) or 1
     languages = {lang: (size / total) * 100 for lang, size in langs.items()}
-    tree = get_tree(owner, repo, branch) or {"paths": [], "truncated": False}
+    try:
+        tree = get_tree(owner, repo, branch) or {"paths": [], "truncated": False}
+    except GithubError:
+        # Empty repo: no tree to walk, still fine to analyze commits.
+        tree = {"paths": [], "truncated": False}
     files = []
     for path in tree.get("paths") or []:
         if len(files) >= 10:
@@ -172,12 +182,16 @@ def collect(username):
         try:
             repo_commits = list_commits(owner, name, branch) or []
             langs = list_repo_languages(owner, name) or {}
-            tree = get_tree(owner, name, branch) or {"paths": [], "truncated": False}
         except GithubError as e:
             if e.kind == "empty":
                 warnings.append("Skipped %s — repository is empty." % full)
                 continue
             raise
+        try:
+            tree = get_tree(owner, name, branch) or {"paths": [], "truncated": False}
+        except GithubError:
+            # Empty or PR-disabled repo: no code tree to walk, not a failure.
+            tree = {"paths": [], "truncated": False}
         commits_by_repo[full] = repo_commits
         analyzed.append(full)
         total = sum(langs.values()) or 1
