@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>ProofOfSkill — Portfolios that prove themselves</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+  <div class="bg-orb orb3"></div>
+
+  <header class="nav container">
+    <div class="brand">
+      <span class="logo">&#9670;</span>
+      <span class="brand-name">Proof<b>Of</b>Skill</span>
+    </div>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a class="btn small ghost" href="/p/demo">Live demo</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="view-home" class="container hero">
+      <div class="eyebrow">CodeVerse Hackathon · Verified Skills</div>
+      <div class="hero-badge">Resumes are fake. Your commits aren't.</div>
+      <h1>Your code is<br><span class="grad">your resume.</span></h1>
+      <p class="lede">Connect a GitHub account. We analyze real commits, PRs and code quality, build your skill graph, and challenge you with micro-questions generated from your own code — producing a verified, evidence-backed skill profile recruiters can trust.</p>
+
+      <form id="analyze-form" class="analyze-form">
+        <div class="input-wrap">
+          <span class="at">@</span>
+          <input id="username" type="text" placeholder="github.com/username or owner/repo" autocomplete="off" spellcheck="false">
+        </div>
+        <button id="analyze-btn" type="submit" class="btn primary">Connect GitHub</button>
+      </form>
+      <button id="demo-btn" type="button" class="btn ghost">Try the live demo</button>
+
+      <div class="hero-stats">
+        <div class="stat"><b>7</b><span>skill axes scored</span></div>
+        <div class="stat"><b>100%</b><span>evidence-backed</span></div>
+        <div class="stat"><b>0</b><span>claims taken on faith</span></div>
+      </div>
+    </section>
+
+    <section id="view-results" class="container results-view hidden">
+      <div class="grid-top">
+        <div id="profile-card"></div>
+        <div id="score-card"></div>
+      </div>
+      <div class="grid-2">
+        <div id="radar-wrap"></div>
+        <div id="activity-wrap"></div>
+      </div>
+      <div id="axes-wrap"></div>
+      <div id="challenges"></div>
+    </section>
+
+    <section id="how" class="container">
+      <h2 class="section-title">How it works</h2>
+      <div class="how-grid">
+        <div class="card how-card">
+          <div class="how-num">1</div>
+          <h3>Connect GitHub</h3>
+          <p>We scan public repositories — languages, commit habits, architecture and code quality signals come straight from your real work.</p>
+        </div>
+        <div class="card how-card">
+          <div class="how-num">2</div>
+          <h3>Skill graph + challenges</h3>
+          <p>We map strengths and gaps ("strong in async patterns, weak in testing"), then generate micro-challenges from your own snippets.</p>
+        </div>
+        <div class="card how-card">
+          <div class="how-num">3</div>
+          <h3>Get verified</h3>
+          <p>Answer the challenges to earn a proof score, badge and a targeted learning path — on a recruiter-ready verified profile.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="container">
+      <h2 class="section-title">Why it matters</h2>
+      <div class="features-grid">
+        <div class="card feature">
+          <h3>Truthful signal</h3>
+          <p>Every score is tied to real commits, real files and real code that recruiters can inspect line by line.</p>
+        </div>
+        <div class="card feature">
+          <h3>Proof, not promises</h3>
+          <p>"Explain why you used a mutex here." If you wrote it, you can answer it. If you can't, the score says so.</p>
+        </div>
+        <div class="card feature">
+          <h3>Gaps become a path</h3>
+          <p>Weak areas aren't a dead end — they come with a targeted learning path to close them.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <div>
+      <span>ProofOfSkill — portfolios that prove themselves.</span><br>
+      <span class="muted" style="font-size:.8rem">Built at CodeVerse Hackathon · Free stack, free AI, free forever.</span>
+    </div>
+    <div class="made-by">
+      <span class="muted" style="font-size:.72rem;text-transform:uppercase;letter-spacing:.18em">Made by</span>
+      <b>Team Init to Win It</b>
+    </div>
+  </footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>

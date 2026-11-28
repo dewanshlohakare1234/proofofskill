@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProofOfSkill — Verified Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+  <header class="nav container">
+    <div class="brand">
+      <span class="logo">◈</span>
+      <span class="brand-name">Proof<b>Of</b>Skill</span>
+    </div>
+    <div class="nav-links">
+      <a href="/">← Back to app</a>
+    </div>
+  </header>
+  <main class="container">
+    <div id="profile-root"></div>
+  </main>
+  <footer class="footer container">
+    <div>
+      <span>ProofOfSkill — portfolios that prove themselves.</span><br>
+      <span class="muted" style="font-size:.8rem">Built at CodeVerse Hackathon · Free stack, free AI, free forever.</span>
+    </div>
+    <div class="made-by">
+      <span class="muted" style="font-size:.72rem;text-transform:uppercase;letter-spacing:.18em">Made by</span>
+      <b>Team Init to Win It</b>
+    </div>
+  </footer>
+  <script id="proof-data" type="application/json">{{ data|tojson }}</script>
+  <script id="proof-result" type="application/json">{{ result|tojson }}</script>
+  <script src="/static/profile.js"></script>
+</body>
+</html>

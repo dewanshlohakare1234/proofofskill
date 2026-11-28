@@ -1,0 +1,115 @@
+import re
+import datetime
+from proofskill import github_api, analyze, store, challenges, demo
+
+
+BADGES = [
+    {"name": "Platinum", "min": 85, "color": "#6fc4f2"},
+    {"name": "Gold", "min": 70, "color": "#ffd166"},
+    {"name": "Silver", "min": 55, "color": "#a0aec0"},
+    {"name": "Bronze", "min": 0, "color": "#ff8a5c"},
+]
+
+
+def normalize_username(raw):
+    s = (raw or "").strip().lstrip("@")
+    m = re.match(r"(?:https?://)?(?:www\.)?github\.com/([^/]+)/([^/\s]+)", s, re.I)
+    if m:
+        return m.group(1) + "/" + m.group(2)
+    return s.lower()
+
+
+def pick_snippet(files, patterns):
+    candidates = [f for f in files if f.get("content") and f.get("language") in ("python", "typescript", "javascript", "go", "java")]
+    scored = []
+    for f in candidates:
+        score = 0
+        content = (f.get("content") or "").lower()
+        if patterns.get("async") and any(k in content for k in ("async", "await", "mutex", "lock", "goroutine", "promise")):
+            score += 3
+        if patterns.get("testing") and "test" in (f.get("path") or "").lower():
+            score += 2
+        score += min(3, len(f.get("content") or "") / 4000)
+        scored.append((score, f))
+    scored.sort(key=lambda x: -x[0])
+    return scored[0][1] if scored else None
+
+
+def build_stats(signals):
+    commits = signals.get("commits") or []
+    months = []
+    buckets = {}
+    now = datetime.datetime.now(datetime.timezone.utc)
+    for c in commits:
+        d = c.get("date") or ""
+        try:
+            dt = datetime.datetime.fromisoformat((d or "").replace("Z", "+00:00"))
+            key = (dt.year, dt.month)
+            buckets[key] = buckets.get(key, 0) + 1
+        except Exception:
+            pass
+    base_m = now.year * 12 + (now.month - 1)
+    for i in range(5, -1, -1):
+        m = base_m - i
+        months.append({"key": "%04d-%02d" % (m // 12, (m % 12) + 1), "count": buckets.get((m // 12, (m % 12) + 1), 0)})
+    return {
+        "commits": len(commits),
+        "prs": int(signals.get("prs") or 0),
+        "languages": signals.get("languages") or {},
+        "active_days": len({c.get("date")[:10] for c in commits if c.get("date")}),
+        "months": months,
+    }
+
+
+def run(username):
+    username = normalize_username(username)
+    if username.lower() == "demo":
+        signals = demo.build_signals()
+        source = "demo"
+    elif "/" in username:
+        owner, repo = username.split("/", 1)
+        signals = github_api.collect_repo(owner, repo)
+        source = "repo"
+    else:
+        signals = github_api.collect(username)
+        source = "github"
+    graph = analyze.build_graph(signals)
+    snippet = pick_snippet(signals.get("files") or [], graph.get("patterns") or {})
+    analysis = {
+        "username": username,
+        "profile": signals.get("profile") or {},
+        "stats": build_stats(signals),
+        "graph": graph,
+        "gaps": graph.get("gaps") or [],
+        "learning_path": graph.get("learning_path") or [],
+        "strengths": graph.get("strengths") or [],
+        "patterns": graph.get("patterns") or {},
+        "snippet": snippet,
+        "warnings": signals.get("warnings") or [],
+        "meta": {"source": source, "analyzed_at": datetime.datetime.now(datetime.timezone.utc).isoformat()},
+    }
+    return analysis
+
+
+def build_proof(analysis, sub):
+    graph_avg = analysis.get("graph", {}).get("avg") or 0
+    ch_avg = sub.get("challenge_avg") or 0
+    ch_norm = ch_avg / 10.0 if ch_avg else 0
+    graph_norm = graph_avg / 100.0 if graph_avg else 0
+    proof = int(round(100 * (0.65 * graph_norm + 0.35 * ch_norm)))
+    badge = "Platinum"
+    color = "#6fc4f2"
+    for b in BADGES:
+        if proof >= b["min"]:
+            badge, color = b["name"], b["color"]
+    return {
+        "proof_score": proof,
+        "badge": badge,
+        "badge_color": color,
+        "challenge_avg": ch_avg,
+        "results": sub.get("results") or [],
+        "verified": True,
+        "strengths": analysis.get("strengths") or [],
+        "gaps": analysis.get("gaps") or [],
+        "analysis": analysis,
+    }
