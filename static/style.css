@@ -450,7 +450,8 @@ p { margin: 0; }
   transition: opacity 0.9s ease 0.3s, transform 0.9s cubic-bezier(0.16,1,0.3,1) 0.3s; 
 }
 .cinematic-form { 
-  display: flex; gap: 10px; max-width: 560px; margin: 32px auto 16px; opacity: 0; transform: translateY(24px); 
+  display: flex; gap: 10px; max-width: 560px; margin: 32px auto 16px; 
+  opacity: 1; transform: translateY(24px); 
 }
 .cinematic-section.is-visible .cinematic-form { 
   opacity: 1; transform: none; 
@@ -474,8 +475,6 @@ p { margin: 0; }
 /* Fix cinematic-section height for first section (hero) */
 .cinematic-section:first-child { min-height: 100vh; padding-top: 120px; }
 .cinematic-section:first-child .cinematic-inner { padding-top: 40px; }
-
-/* Ensure other sections have proper spacing */
 .cinematic-section:not(:first-child) { padding-top: 80px; padding-bottom: 80px; }
 /* Fix cinematic-inner visibility */
 .cinematic-section.is-visible .cinematic-inner {
@@ -484,7 +483,8 @@ p { margin: 0; }
   transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.9s;
 }
 .cinematic-section .cinematic-inner {
-  visibility: hidden;
+  visibility: visible;
   opacity: 0;
   transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
 }

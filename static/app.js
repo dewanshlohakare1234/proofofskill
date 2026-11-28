@@ -519,21 +519,8 @@
   }
 
   function animateHero() {
-    const badge = document.querySelector(".hero-badge");
-    const h1 = document.querySelector(".hero h1");
-    const lede = document.querySelector(".lede");
-    const form = document.querySelector(".analyze-form");
-    const seq = [[badge, 0], [h1, 90], [lede, 260], [form, 380]];
-    seq.forEach(function (pair) {
-      const el = pair[0], delay = pair[1];
-      if (!el) return;
-      el.style.opacity = 0;
-      el.style.transform = el === h1 ? "translateY(22px)" : "translateY(14px)";
-      el.style.transition = "opacity .8s ease " + delay + "ms, transform .8s cubic-bezier(.22,1,.36,1) " + delay + "ms";
-      requestAnimationFrame(function () {
-        el.style.opacity = 1; el.style.transform = "none";
-      });
-    });
+    // Hero animation - elements fade in via CSS is-visible class
+    // No JS animation needed - CSS handles it via transition delays
   }
 
   // Ensure cinematic scroll is initialized
