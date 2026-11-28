@@ -63,8 +63,11 @@
   async function runAnalysis(username) {
     showView("results");
     setLoading(true, "Analyzing " + username + " on GitHub...");
+    const btn = document.getElementById("analyze-btn");
+    if (btn) { btn.disabled = true; btn.textContent = "Analyzing..."; }
     const { res, data } = await api("/api/analyze", { method: "POST", body: JSON.stringify({ username }) });
     setLoading(false);
+    if (btn) { btn.disabled = false; btn.textContent = "Connect GitHub"; }
     if (!res.ok) { showView("home"); toast((data && data.error) || "Analysis failed. Please try again."); return null; }
     state.analysis = data;
     state.username = username;

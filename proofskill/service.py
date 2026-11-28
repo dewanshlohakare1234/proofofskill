@@ -13,9 +13,20 @@ BADGES = [
 
 def normalize_username(raw):
     s = (raw or "").strip().lstrip("@")
-    m = re.match(r"(?:https?://)?(?:www\.)?github\.com/([^/]+)/([^/\s]+)", s, re.I)
-    if m:
-        return m.group(1) + "/" + m.group(2)
+    rest = s
+    if "://" in rest:
+        rest = rest.split("://", 1)[1]
+    # Drop URL fragments (#readme) and query strings (?tab=readme) — not part of the path.
+    rest = rest.split("#", 1)[0].split("?", 1)[0]
+    if rest.lower().startswith("www."):
+        rest = rest[4:]
+    if rest.lower().startswith("github.com"):
+        parts = [p for p in rest[len("github.com"):].split("/") if p]
+        if parts and parts[0].lower() not in ("orgs", "sponsors", "settings", "notifications"):
+            if len(parts) >= 2 and parts[1]:
+                # removesuffix eats the whole ".git" only; rstrip(".git") would eat trailing letters like the 't' in "react".
+                return parts[0].lower() + "/" + parts[1].removesuffix(".git")
+            return parts[0].lower()
     return s.lower()
 
 
