@@ -477,3 +477,14 @@ p { margin: 0; }
 
 /* Ensure other sections have proper spacing */
 .cinematic-section:not(:first-child) { padding-top: 80px; padding-bottom: 80px; }
+/* Fix cinematic-inner visibility */
+.cinematic-section.is-visible .cinematic-inner {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.9s;
+}
+.cinematic-section .cinematic-inner {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
