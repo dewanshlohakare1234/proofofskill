@@ -88,32 +88,6 @@ flowchart LR
 
 ---
 
-##  Run It Locally (60 seconds)
-
-```bash
-git clone https://github.com/dewanshlohakare1234/proofofskill
-cd proofofskill
-python -m venv venv && source venv/bin/activate   # Windows: venv\Scripts\activate
-pip install -r requirements.txt
-cp .env.example .env                                # all keys OPTIONAL
-python app.py                                      # → http://localhost:5000
-```
-
----
-
-## 📡 API
-
-| Endpoint | Method | Description |
-|---|---|---|
-| `/api/analyze` | POST | `{"username": "torvalds"}` → full analysis (accepts `user`, `owner/repo`, full URLs, URL fragments) |
-| `/api/challenges` | POST | `{"username": "..."}` → AI micro-challenges from your own code |
-| `/api/submit` | POST | `{"username": "...", "answers": {"1": "..."}}` → verified proof score + badge |
-| `/api/result/<user>` | GET | stored verification result |
-| `/api/health` | GET | AI provider + service status |
-| `/p/<username>` | GET | shareable verified public profile |
-
----
-
 ## ✨ What's in the UI
 
 - Dark theme (black canvas, Space Grotesk, sky-blue/red accents)
