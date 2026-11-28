@@ -137,14 +137,6 @@ No keys? Everything still works: demo mode is fully offline, and the AI falls ba
 
 ---
 
-##  Tests
-
-```bash
-python smoke_test.py   # end-to-end: analyze → challenges → submit → profile page
-```
-
----
-
 <div align="center">
 
 ##  Team Init to Win It
