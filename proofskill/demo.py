@@ -102,6 +102,8 @@ DEMO_COMMITS = {
         {"sha": "a9", "date": "2026-11-10T15:25:00Z", "message": "fix: race on pending map", "author_name": "Demo Dev"},
         {"sha": "b1", "date": "2026-11-09T12:10:00Z", "message": "chore: setup repo", "author_name": "Demo Dev"},
         {"sha": "b2", "date": "2026-11-08T17:35:00Z", "message": "feat: initial queue implementation", "author_name": "Demo Dev"},
+        {"sha": "b3", "date": "2026-11-07T21:05:00Z", "message": "feat: add type hints across queue module\n\nCo-authored-by: GitHub Copilot <copilot@github.com>", "author_name": "Demo Dev"},
+        {"sha": "b4", "date": "2026-11-06T22:40:00Z", "message": "refactor: rework worker loop\n\nCo-authored-by: Claude <noreply@anthropic.com>", "author_name": "Demo Dev"},
     ],
     "demo/api-core": [
         {"sha": "c1", "date": "2026-11-19T08:00:00Z", "message": "feat: add job endpoint", "author_name": "Demo Dev"},
@@ -133,6 +135,15 @@ def build_signals():
         "commits_by_repo": DEMO_COMMITS,
         "prs": 7,
         "files": list(DEMO_FILES),
-        "readme": "# TaskFlow\n\nAsync task queue library with workers, retries and backoff.\n\n## Run\n\n```bash\npip install taskflow\n```\n",
         "repo_names": ["demo/taskflow", "demo/api-core"],
+        "readme": "# TaskFlow\n\nAsync task queue library with workers, retries and backoff.\n\n## Run\n\n```bash\npip install taskflow\n```\n",
+        "tree_paths": [
+            "README.md",
+            "async_queue.py",
+            "server.py",
+            ".cursorrules",
+            "CLAUDE.md",
+            "tests/test_queue.py",
+            "requirements.txt",
+        ],
     }

@@ -97,8 +97,51 @@
     renderScore(document.getElementById("score-card"), data);
     renderRadar(document.getElementById("radar-wrap"), (data.graph || {}).axes || []);
     renderActivity(document.getElementById("activity-wrap"), data.stats);
+    renderAuthorship(document.getElementById("authorship-wrap"), data.authorship);
     renderAxes(document.getElementById("axes-wrap"), data.graph);
     startChallenges(data);
+  }
+
+  function renderAuthorship(container, auth) {
+    if (!container) return;
+    if (!auth || auth.verdict === "Not enough commit history") {
+      container.innerHTML = '<div class="card"><h3 style="margin-bottom:8px">AI vs human authorship</h3><p class="muted" style="font-size:.88rem">Not enough commit history to measure authorship signals.</p></div>';
+      return;
+    }
+    const human = auth.human_pct, ai = auth.ai_pct, bot = auth.bot_pct;
+    const AI_TOOL_LABELS = ["GitHub Copilot", "Copilot CLI", "GitHub Copilot CLI", "Claude Code", "Cursor Agent", "Devin", "OpenAI Codex", "Sourcegraph Amp", "Windsurf", "Gemini", "Sourcegraph Cody"];
+    const tools = (auth.signals || []).filter(function (s) { return AI_TOOL_LABELS.indexOf(s.label) >= 0; })
+      .map(function (s) { return '<span class="chip ai-chip">' + escapeHtml(s.label) + (s.count > 1 ? ' x' + s.count : '') + '</span>'; }).join("");
+    const cfg = (auth.config_files || []).map(function (c) { return '<span class="chip cfg-chip">' + escapeHtml(c) + '</span>'; }).join("");
+    const ev = (auth.evidence || []).slice(0, 5).map(function (e) { return '<li>' + escapeHtml(e) + '</li>'; }).join("");
+    container.innerHTML =
+      '<div class="card auth-card">' +
+      '  <div>' +
+      '    <div class="auth-verdict">' + escapeHtml(auth.verdict) + '</div>' +
+      '    <div class="auth-bar-wrap">' +
+      '      <div class="auth-seg human" data-w="' + human + '" style="width:0%"></div>' +
+      '      <div class="auth-seg ai" data-w="' + ai + '" style="width:0%"></div>' +
+      (bot > 0 ? '<div class="auth-seg bot" data-w="' + bot + '" style="width:0%"></div>' : '') +
+      '    </div>' +
+      '    <div class="auth-legend">' +
+      '      <span><i class="dot h"></i>Human-authored <b>' + human + '%</b></span>' +
+      '      <span><i class="dot a"></i>AI-assisted <b>' + ai + '%</b></span>' +
+      (bot > 0 ? '<span><i class="dot b"></i>Bots/CI <b>' + bot + '%</b></span>' : '') +
+      '    </div>' +
+      '    <div class="auth-tools" style="margin-top:12px">' + tools + cfg + '</div>' +
+      '  </div>' +
+      '  <div>' +
+      '    <h3 style="margin-bottom:10px">Evidence trail</h3>' +
+      '    <ul class="auth-evidence" style="margin:0;padding-left:16px">' + ev + '</ul>' +
+      '    <div class="auth-disclaimer">' + escapeHtml(auth.disclaimer || "") + '</div>' +
+      '  </div>' +
+      '</div>';
+    // animate the segmented bar
+    setTimeout(function () {
+      container.querySelectorAll(".auth-seg").forEach(function (el) {
+        el.style.width = (el.getAttribute("data-w") || 0) + "%";
+      });
+    }, 120);
   }
 
   function renderScore(cardEl, payload) {
@@ -270,9 +313,9 @@
 
   document.addEventListener("DOMContentLoaded", async function () {
     await loadHealth();
+    initAnimations();
     const form = document.getElementById("analyze-form");
     const input = document.getElementById("username");
-    const btn = document.getElementById("analyze-btn");
     const demoBtn = document.getElementById("demo-btn");
     if (form) {
       form.addEventListener("submit", function (e) {
@@ -295,4 +338,103 @@
     }
     else if (t.id === "again-btn") { location.href = "/"; }
   });
+
+  /* ============ INTERACTION LAYER (techfest-style) ============ */
+  function initAnimations() {
+    // 1) Preloader
+    const pre = document.getElementById("preloader");
+    if (pre) {
+      setTimeout(function () {
+        pre.classList.add("done");
+        runCounters();
+        animateHero();
+      }, 900);
+    } else { runCounters(); }
+
+    // 2) Custom cursor
+    const dot = document.getElementById("cursor-dot");
+    const ring = document.getElementById("cursor-ring");
+    if (dot && ring && window.matchMedia("(hover: hover)").matches) {
+      let rx = 0, ry = 0, tx = 0, ty = 0;
+      document.addEventListener("mousemove", function (e) {
+        tx = e.clientX; ty = e.clientY;
+        dot.style.left = tx + "px"; dot.style.top = ty + "px";
+      });
+      (function loop() {
+        rx += (tx - rx) * 0.16; ry += (ty - ry) * 0.16;
+        ring.style.left = rx + "px"; ring.style.top = ry + "px";
+        requestAnimationFrame(loop);
+      })();
+      document.addEventListener("mouseover", function (e) {
+        const interactive = e.target.closest("a, button, input, textarea, .chip, .card");
+        ring.classList.toggle("hover", !!interactive);
+      });
+    }
+
+    // 3) Scroll reveals
+    const revealEls = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window && revealEls.length) {
+      const io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+        });
+      }, { threshold: 0.15 });
+      revealEls.forEach(function (el) { io.observe(el); });
+    } else {
+      revealEls.forEach(function (el) { el.classList.add("in"); });
+    }
+
+    // 4) Nav blur on scroll
+    const nav = document.getElementById("nav");
+    if (nav) {
+      window.addEventListener("scroll", function () {
+        nav.classList.toggle("scrolled", window.scrollY > 30);
+      }, { passive: true });
+    }
+
+    // 5) Hero parallax on orbs
+    const orbs = document.querySelectorAll(".bg-orb");
+    if (orbs.length) {
+      window.addEventListener("mousemove", function (e) {
+        const x = (e.clientX / window.innerWidth - 0.5);
+        const y = (e.clientY / window.innerHeight - 0.5);
+        orbs.forEach(function (o, i) {
+          const d = (i + 1) * 14;
+          o.style.transform = "translate(" + (x * d) + "px," + (y * d) + "px)";
+        });
+      }, { passive: true });
+    }
+  }
+
+  function runCounters() {
+    document.querySelectorAll("[data-count]").forEach(function (el) {
+      const target = parseInt(el.getAttribute("data-count") || "0", 10);
+      const suffix = el.getAttribute("data-suffix") || "";
+      const dur = 1100; const t0 = performance.now();
+      (function tick(now) {
+        const p = Math.min(1, (now - t0) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased) + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      })(t0);
+    });
+  }
+
+  function animateHero() {
+    const badge = document.querySelector(".hero-badge");
+    const h1 = document.querySelector(".hero h1");
+    const lede = document.querySelector(".lede");
+    const form = document.querySelector(".analyze-form");
+    const seq = [[badge, 0], [h1, 90], [lede, 260], [form, 380]];
+    seq.forEach(function (pair) {
+      const el = pair[0], delay = pair[1];
+      if (!el) return;
+      el.style.opacity = 0;
+      el.style.transform = el === h1 ? "translateY(22px)" : "translateY(14px)";
+      el.style.transition = "opacity .8s ease " + delay + "ms, transform .8s cubic-bezier(.22,1,.36,1) " + delay + "ms";
+      requestAnimationFrame(function () {
+        el.style.opacity = 1; el.style.transform = "none";
+      });
+    });
+  }
 })();

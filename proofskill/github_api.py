@@ -147,6 +147,7 @@ def collect_repo(owner, repo):
             "created_at": "",
         },
         "warnings": [],
+        "tree_paths": (tree.get("paths") or [])[:500],
         "languages": languages,
         "commits": all_commits,
         "commits_by_repo": commits_by_repo,
@@ -170,6 +171,7 @@ def collect(username):
     languages = {}
     files = []
     analyzed = []
+    all_tree_paths = []
 
     # Scan most-starred repos, skipping empty ones, until we have data from up to 3.
     for r in top:
@@ -194,6 +196,7 @@ def collect(username):
             tree = {"paths": [], "truncated": False}
         commits_by_repo[full] = repo_commits
         analyzed.append(full)
+        all_tree_paths.extend((tree.get("paths") or [])[:300])
         total = sum(langs.values()) or 1
         for lang, size in langs.items():
             languages[lang] = languages.get(lang, 0) + (size / total) * 100
@@ -229,6 +232,7 @@ def collect(username):
             "created_at": profile.get("created_at") or "",
         },
         "warnings": warnings,
+        "tree_paths": all_tree_paths[:500],
         "languages": languages,
         "commits": all_commits,
         "commits_by_repo": commits_by_repo,

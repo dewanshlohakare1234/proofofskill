@@ -85,13 +85,51 @@
       '  </div>' +
       '</div>' +
       '<div class="grid-2"><div id="p-radar"></div><div id="p-activity"></div></div>' +
+      '<div id="p-authorship"></div>' +
       '<div id="p-axes"></div>' +
       '<div class="card"><h3 style="margin-bottom:12px">Challenge evidence</h3>' + (resultsHtml || '<p class="muted">No challenges completed yet.</p>') + '</div>' +
       '<div class="card"><h3 style="margin-bottom:12px">Source code inspected</h3><div class="muted" style="font-size:0.85rem;word-break:break-all">' + escapeHtml(sources) + '</div></div>';
 
     renderRadar(document.getElementById("p-radar"), (data.graph || {}).axes || []);
     renderActivity(document.getElementById("p-activity"), data.stats);
+    renderAuthorshipPanel(document.getElementById("p-authorship"), data.authorship);
     document.getElementById("p-axes").innerHTML = '<div class="card"><h3 style="margin-bottom:14px">Skill axes</h3><div class="axes">' + axesHtml + '</div></div>';
+  }
+
+  function renderAuthorshipPanel(container, auth) {
+    if (!container) return;
+    if (!auth || auth.verdict === "Not enough commit history") {
+      container.innerHTML = '<div class="card"><h3 style="margin-bottom:8px">AI vs human authorship</h3><p class="muted" style="font-size:.88rem">Not enough commit history to measure authorship signals.</p></div>';
+      return;
+    }
+    const human = auth.human_pct, ai = auth.ai_pct, bot = auth.bot_pct;
+    const AI_TOOL_LABELS = ["GitHub Copilot", "Copilot CLI", "GitHub Copilot CLI", "Claude Code", "Cursor Agent", "Devin", "OpenAI Codex", "Sourcegraph Amp", "Windsurf", "Gemini", "Sourcegraph Cody"];
+    const tools = (auth.signals || []).filter(function (s) { return AI_TOOL_LABELS.indexOf(s.label) >= 0; })
+      .map(function (s) { return '<span class="chip ai-chip">' + escapeHtml(s.label) + (s.count > 1 ? ' x' + s.count : '') + '</span>'; }).join("");
+    const cfg = (auth.config_files || []).map(function (c) { return '<span class="chip cfg-chip">' + escapeHtml(c) + '</span>'; }).join("");
+    const ev = (auth.evidence || []).slice(0, 5).map(function (e) { return '<li>' + escapeHtml(e) + '</li>'; }).join("");
+    container.innerHTML =
+      '<div class="card auth-card">' +
+      '  <div>' +
+      '    <div class="auth-verdict">' + escapeHtml(auth.verdict) + '</div>' +
+      '    <div class="auth-bar-wrap">' +
+      '      <div class="auth-seg human" data-w="' + human + '" style="width:' + human + '%"></div>' +
+      '      <div class="auth-seg ai" data-w="' + ai + '" style="width:' + ai + '%"></div>' +
+      (bot > 0 ? '<div class="auth-seg bot" data-w="' + bot + '" style="width:' + bot + '%"></div>' : '') +
+      '    </div>' +
+      '    <div class="auth-legend">' +
+      '      <span><i class="dot h"></i>Human-authored <b>' + human + '%</b></span>' +
+      '      <span><i class="dot a"></i>AI-assisted <b>' + ai + '%</b></span>' +
+      (bot > 0 ? '<span><i class="dot b"></i>Bots/CI <b>' + bot + '%</b></span>' : '') +
+      '    </div>' +
+      '    <div class="auth-tools" style="margin-top:12px">' + tools + cfg + '</div>' +
+      '  </div>' +
+      '  <div>' +
+      '    <h3 style="margin-bottom:10px">Evidence trail</h3>' +
+      '    <ul class="auth-evidence" style="margin:0;padding-left:16px">' + ev + '</ul>' +
+      '    <div class="auth-disclaimer">' + escapeHtml(auth.disclaimer || "") + '</div>' +
+      '  </div>' +
+      '</div>';
   }
   document.addEventListener("DOMContentLoaded", render);
 })();

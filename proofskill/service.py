@@ -1,6 +1,6 @@
 import re
 import datetime
-from proofskill import github_api, analyze, store, challenges, demo
+from proofskill import github_api, analyze, store, challenges, demo, authorship
 
 
 BADGES = [
@@ -31,14 +31,19 @@ def normalize_username(raw):
 
 
 def pick_snippet(files, patterns):
-    candidates = [f for f in files if f.get("content") and f.get("language") in ("python", "typescript", "javascript", "go", "java")]
+    # Prefer Python (readable, AST-analyzable, and what challenges are grounded in),
+    # then the richest patterns, then bigger files.
+    LANG_PRIORITY = {"python": 10, "go": 7, "java": 6, "typescript": 4, "javascript": 3}
+    candidates = [f for f in files if f.get("content") and f.get("language") in LANG_PRIORITY]
     scored = []
     for f in candidates:
-        score = 0
+        score = LANG_PRIORITY.get(f.get("language"), 0)
         content = (f.get("content") or "").lower()
         if patterns.get("async") and any(k in content for k in ("async", "await", "mutex", "lock", "goroutine", "promise")):
-            score += 3
+            score += 4
         if patterns.get("testing") and "test" in (f.get("path") or "").lower():
+            score += 2
+        if patterns.get("error_handling") and ("try" in content or "except" in content or "catch" in content):
             score += 2
         score += min(3, len(f.get("content") or "") / 4000)
         scored.append((score, f))
@@ -86,6 +91,7 @@ def run(username):
         source = "github"
     graph = analyze.build_graph(signals)
     snippet = pick_snippet(signals.get("files") or [], graph.get("patterns") or {})
+    auth = authorship.analyze_authorship(signals)
     analysis = {
         "username": username,
         "profile": signals.get("profile") or {},
@@ -96,6 +102,9 @@ def run(username):
         "strengths": graph.get("strengths") or [],
         "patterns": graph.get("patterns") or {},
         "snippet": snippet,
+        "authorship": auth,
+        "repo_names": signals.get("repo_names") or [],
+        "readme": signals.get("readme") or "",
         "warnings": signals.get("warnings") or [],
         "meta": {"source": source, "analyzed_at": datetime.datetime.now(datetime.timezone.utc).isoformat()},
     }
@@ -120,7 +129,9 @@ def build_proof(analysis, sub):
         "challenge_avg": ch_avg,
         "results": sub.get("results") or [],
         "verified": True,
+        "commit_verified": True,
         "strengths": analysis.get("strengths") or [],
         "gaps": analysis.get("gaps") or [],
+        "authorship": analysis.get("authorship") or {},
         "analysis": analysis,
     }

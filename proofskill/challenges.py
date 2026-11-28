@@ -73,18 +73,42 @@ def _ai_call(provider, prompt):
     return _extract_json(message.get("content") or "")
 
 
-def build_challenge_prompt(username, snippet, patterns, stats):
+def build_challenge_prompt(username, snippet, patterns, stats, analysis=None):
     code = snippet.get("content") or ""
+    repo_ctx = ""
+    if analysis:
+        repos = (analysis.get("repo_names") or [])[:5]
+        readme = (analysis.get("readme") or "")[:800]
+        if repos:
+            repo_ctx += "Repositories analyzed: %s\n" % ", ".join(repos)
+        if readme:
+            repo_ctx += "README excerpt:\n%s\n" % readme
+    has_code = bool(code.strip())
+    code_block = ("Code:\n```\n%s\n```\n" % code) if has_code else ""
+    guidance = (
+        "Rules for the questions:\n"
+        "- EASY questions only: one concept each, answerable in 1-3 sentences by someone who wrote this code.\n"
+        "- Reference the developer's OWN names: exact function/class/identifier names from the snippet (e.g. \"your `_worker` method\", \"your `submit` function\").\n"
+        "- Never ask trivia that needs external knowledge (no framework history, no Big-O lectures, no 'what does HTTP stand for').\n"
+        "- Ask what the code DOES and WHY, not what it's called.\n"
+    )
+    if not has_code:
+        guidance += (
+            "- This repo has no analyzable code (docs/config only). Ask about the PROJECT instead: "
+            "its purpose, workflow, or design choices visible in the README excerpt.\n"
+        )
     return (
-        "You are ProofOfSkill. You run micro-challenges against a developer's OWN real code.\n"
-        "GitHub user: %s\n"
-        "Snippet location: %s:%s (language: %s)\n"
-        "Detected patterns: %s\n\n"
-        "Code:\n```\n%s\n```\n\n"
-        "Write 3 micro-challenges as strict JSON (no markdown, no extra text):\n"
+        "You are ProofOfSkill. You write micro-challenges against a developer's OWN real code.\n"
+        "GitHub user: " + str(username) + "\n"
+        "Snippet location: " + str(snippet.get("repo")) + ":" + str(snippet.get("path")) + " (language: " + str(snippet.get("language")) + ")\n"
+        "Detected patterns: " + json.dumps(patterns) + "\n"
+        + repo_ctx + "\n"
+        + code_block + "\n"
+        "Write exactly 3 micro-challenges as strict JSON (no markdown, no extra text):\n"
         '{"challenges":[{"type":"explain","difficulty":"easy","question":"...","context":"...","code":"...","expected_points":["..."]}]}\n'
-        "Types allowed: explain, find_bug, predict, improve. Each answer must be derivable from reading the code."
-    ) % (username, snippet.get("repo"), snippet.get("path"), snippet.get("language"), json.dumps(patterns), code)
+        "Types allowed: explain, find_bug, predict, improve.\n"
+        + guidance
+    )
 
 
 def local_generate(username, snippet, patterns, stats):
@@ -150,7 +174,7 @@ def generate(username, analysis):
     stats = analysis.get("stats") or {}
     data = None
     engine = "local"
-    prompt = build_challenge_prompt(username, snippet, patterns, stats)
+    prompt = build_challenge_prompt(username, snippet, patterns, stats, analysis)
     if config.AI_PROVIDERS:
         for p in config.AI_PROVIDERS:
             try:
