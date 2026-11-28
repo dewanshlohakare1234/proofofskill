@@ -535,4 +535,7 @@
       });
     });
   }
+
+  // Ensure cinematic scroll is initialized
+  if (typeof initCinematicScroll === 'function') { initCinematicScroll(); }
 })();
