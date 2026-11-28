@@ -1,6 +1,6 @@
 <div align="center">
 
-# 💎 ProofOfSkill
+#  ProofOfSkill
 ### *Portfolios that prove themselves.*
 
 ![Badge](https://img.shields.io/badge/CodeVerse-Hackathon-ff3b3b?style=for-the-badge&logo=codeforces&logoColor=white)
@@ -38,17 +38,17 @@ Paste a GitHub username or repo link. The system:
 
 ---
 
-## 🚀 Live Demo
+##  Live Demo
 
 | | |
 |---|---|
-| 🌐 **Production** | **https://proofofskill-by-inittowinit.onrender.com** |
-| 👤 **Sample verified profile** | https://proofofskill-by-inittowinit.onrender.com/p/dewanshlohakare1234 |
-| ⚡ **Instant demo (no keys)** | Click **"Live demo"** on the homepage — fully offline demo data |
+|  **Production** | **https://proofofskill-by-inittowinit.onrender.com** |
+|  **Sample verified profile** | https://proofofskill-by-inittowinit.onrender.com/p/dewanshlohakare1234 |
+|  **Instant demo (no keys)** | Click **"Live demo"** on the homepage — fully offline demo data |
 
 ---
 
-## 🧠 How Scoring Works
+##  How Scoring Works
 
 The **Proof Score** blends two verifiable signals:
 
@@ -59,7 +59,7 @@ The **Proof Score** blends two verifiable signals:
 
 Badges: **Bronze → Silver → Gold → Platinum** (55 / 70 / 85).
 
-### 🔬 AI vs Human Authorship (what makes this different)
+###  AI vs Human Authorship (what makes this different)
 
 We don't guess. We read what Git and GitHub actually record:
 
@@ -72,7 +72,7 @@ Every signal ships with its evidence, and the panel keeps a disclaimer: *absence
 
 ---
 
-## 🏗️ Architecture
+##  Architecture
 
 ```mermaid
 flowchart LR
@@ -91,7 +91,7 @@ flowchart LR
 
 ---
 
-## 🛠️ Run It Locally (60 seconds)
+##  Run It Locally (60 seconds)
 
 ```bash
 git clone https://github.com/dewanshlohakare1234/proofofskill
@@ -105,7 +105,7 @@ python app.py                                      # → http://localhost:5000
 No keys? Everything still works: demo mode is fully offline, and the AI falls back to a local challenge engine. Optional keys unlock real GitHub analysis at full rate and AI-generated challenges.
 
 <details>
-<summary>🔑 API keys (all optional — the app degrades gracefully)</summary>
+<summary> API keys (all optional — the app degrades gracefully)</summary>
 
 - `GITHUB_TOKEN` — classic PAT, **no scopes needed** (5,000 req/hr vs 60 anonymous)
 - `GEMINI_API_KEY` — free tier at aistudio.google.com
@@ -137,7 +137,7 @@ No keys? Everything still works: demo mode is fully offline, and the AI falls ba
 
 ---
 
-## 🧪 Tests
+##  Tests
 
 ```bash
 python smoke_test.py   # end-to-end: analyze → challenges → submit → profile page
@@ -147,7 +147,7 @@ python smoke_test.py   # end-to-end: analyze → challenges → submit → profi
 
 <div align="center">
 
-## 👥 Team Init to Win It
+##  Team Init to Win It
 
 **Dewansh Lohakare** · CodeVerse Hackathon 2026
 
