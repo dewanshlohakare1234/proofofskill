@@ -31,8 +31,13 @@ body {
   background: var(--bg);
   display: flex; align-items: center; justify-content: center;
   transition: opacity 0.5s ease, visibility 0.5s ease;
+  /* FAIL-SAFE: auto-hide after 1.8s even if JS never runs */
+  animation: preHide 0.4s ease 1.8s forwards;
 }
-#preloader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+@keyframes preHide {
+  to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+#preloader.done { opacity: 0; visibility: hidden; pointer-events: none; animation: none; }
 .pre-inner { text-align: center; }
 .pre-logo { font-size: 2rem; font-weight: 700; color: #fff; letter-spacing: -0.02em; }
 .pre-logo span { color: var(--sky); font-weight: 400; }

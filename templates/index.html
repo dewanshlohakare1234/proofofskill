@@ -8,7 +8,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/style.css?v=29">
+  <link rel="stylesheet" href="/static/style.css?v=30">
+  <script>
+    // Fail-safe: force-hide preloader no matter what
+    setTimeout(function () {
+      var p = document.getElementById("preloader");
+      if (p) { p.className += " done"; }
+    }, 1800);
+  </script>
 </head>
 <body>
   <div id="preloader">
@@ -156,6 +163,6 @@
       <b>Team Init to Win It</b>
     </div>
   </footer>
-  <script src="/static/app.js?v=29"></script>
+  <script src="/static/app.js?v=30"></script>
 </body>
 </html>

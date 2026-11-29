@@ -41,7 +41,7 @@
   }
 
   function escapeHtml(s) {
-    return String(s == null ? "" : s).replace(/&/g, "&").replace(/</g, "<").replace(/>/g, ">").replace(/"/g, """);
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
   async function runAnalysis(username) {
@@ -202,7 +202,7 @@
   }
 
   function highlight(code) {
-    const esc = String(code == null ? "" : code).replace(/&/g, "&").replace(/</g, "<").replace(/>/g, ">");
+    const esc = String(code == null ? "" : code).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     const re = /(\/\/[^\n]*|#[^\n]*|\/\*[\s\S]*?\*\/)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|\b(\d+(?:\.\d+)?)\b|\b([A-Za-z_][\w$]*)\b/g;
     let out = "", last = 0, m;
     while ((m = re.exec(esc)) !== null) {
