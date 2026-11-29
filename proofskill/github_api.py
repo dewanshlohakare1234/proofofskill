@@ -85,7 +85,7 @@ def get_tree(owner, repo, branch):
 def fetch_raw(owner, repo, branch, path):
     url = f"https://raw.githubusercontent.com/{owner}/{repo}/{branch}/{path}"
     try:
-        r = requests.get(url, timeout=20)
+        r = requests.get(url, timeout=12)
     except requests.RequestException:
         return None
     if r.status_code != 200:
@@ -158,6 +158,10 @@ def collect_repo(owner, repo):
 
 
 def collect(username):
+    import time as _time
+    _T0 = _time.time()
+    TIME_BUDGET = 80  # seconds — guarantees a bounded response time
+
     profile = get_user(username)
     repos = list_repos(username) or []
     if not repos:
@@ -165,7 +169,7 @@ def collect(username):
 
     warnings = []
     non_fork = [r for r in repos if not r.get("fork")]
-    top = sorted(non_fork, key=lambda r: (r.get("stargazers_count") or 0))[:8]
+    top = sorted(non_fork, key=lambda r: (r.get("stargazers_count") or 0))[:6]
 
     commits_by_repo = {}
     languages = {}
@@ -175,6 +179,9 @@ def collect(username):
 
     # Scan most-starred repos, skipping empty ones, until we have data from up to 3.
     for r in top:
+        if _time.time() - _T0 > TIME_BUDGET:
+            warnings.append("Analysis time budget reached — results are based on partial data.")
+            break
         if len(analyzed) >= 3 and len(files) >= 3:
             break
         owner = (r.get("owner") or {}).get("login") or username
@@ -201,7 +208,10 @@ def collect(username):
         for lang, size in langs.items():
             languages[lang] = languages.get(lang, 0) + (size / total) * 100
         for path in tree.get("paths") or []:
-            if len(files) >= 10:
+            if len(files) >= 8:
+                break
+            if _time.time() - _T0 > TIME_BUDGET:
+                warnings.append("Analysis time budget reached — results are based on partial data.")
                 break
             if not is_code_path(path):
                 continue
